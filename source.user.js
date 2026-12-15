@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Unlock Right-Click & DevTools
 // @namespace    https://github.com/mich111discord
-// @version      1.0.1
+// @version      1.0.2
 // @description  Unlocks right-click, text selection and copy/paste events.
 // @author       MightyMich
 // @icon         https://raw.githubusercontent.com/mich111discord/Unlock-Right-Click-DevTools/main/assets/logo.png
