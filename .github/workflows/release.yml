@@ -62,17 +62,21 @@ jobs:
           FIX_NOTES=""
           OTHER_NOTES=""
 
+          RE_BREAKING='^[a-zA-Z0-9_-]+(\([^)]+\))?!:'
+          RE_FEAT='^feat(\([^)]+\))?!?:[[:space:]]*(.*)$'
+          RE_FIX='^(fix|bug)(\([^)]+\))?!?:[[:space:]]*(.*)$'
+
           while IFS= read -r msg; do
             [ -z "$msg" ] && continue
 
-            if [[ "$msg" =~ ^[a-zA-Z0-9_-]+(\([^)]+\))?!: ]]; then
+            if [[ "$msg" =~ $RE_BREAKING ]]; then
               HAS_BREAKING=true
             fi
 
-            if [[ "$msg" =~ ^feat(\([^)]+\))?!?:[[:space:]]*(.*)$ ]]; then
+            if [[ "$msg" =~ $RE_FEAT ]]; then
               HAS_FEAT=true
               FEAT_NOTES="${FEAT_NOTES}- ${BASH_REMATCH[2]}"$'\n'
-            elif [[ "$msg" =~ ^(fix|bug)(\([^)]+\))?!?:[[:space:]]*(.*)$ ]]; then
+            elif [[ "$msg" =~ $RE_FIX ]]; then
               HAS_FIX=true
               FIX_NOTES="${FIX_NOTES}- ${BASH_REMATCH[3]}"$'\n'
             else
